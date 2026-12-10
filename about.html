@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عن المدرسة | مدرسة دير أبي سعيد الثانوية للبنين</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0F2942;
+      --navy-dark: #091a2b;
+      --navy-light: #193f63;
+      --gold: #D4AF37;
+      --gold-soft: #f5ebd0;
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --text: #182635;
+      --muted: #5c6d7e;
+      --border: #dfe6ee;
+      --shadow: 0 10px 28px rgba(15, 41, 66, 0.08);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      direction: rtl;
+    }
+
+    h1, h2, h3, h4, .brand-title { font-family: 'Cairo', 'Tajawal', sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1180px, 92%); margin: 0 auto; }
+
+    .topbar {
+      background: var(--navy-dark);
+      color: #e6edf5;
+      font-size: 0.9rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+    }
+
+    .topbar-badge { display: inline-flex; align-items: center; gap: 8px; color: var(--gold); font-weight: 700; }
+    .gold-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); display: inline-block; }
+
+    /* شريط التنقل الموحد */
+    header.site-header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 18px rgba(9, 26, 43, 0.22);
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+      padding: 12px 0;
+      min-width: 0;
+    }
+
+    .brand { display: flex; flex-direction: column; justify-content: center; gap: 2px; flex-shrink: 0; min-width: 0; }
+    .brand-title { font-size: 1.08rem; font-weight: 800; color: #fff; line-height: 1.25; white-space: nowrap; }
+    .brand-sub { font-size: 0.82rem; color: var(--gold); font-weight: 600; white-space: nowrap; }
+
+    header.site-header nav.main-nav {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 6px;
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    header.site-header nav.main-nav::-webkit-scrollbar { display: none; }
+
+    header.site-header nav.main-nav a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      line-height: 1.2;
+      color: #e8eef5;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    header.site-header nav.main-nav a:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    header.site-header nav.main-nav a.active { background: var(--gold); color: var(--navy-dark); }
+
+    .page-hero {
+      background: linear-gradient(125deg, var(--navy-dark) 0%, var(--navy) 65%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 46px 0 42px;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .breadcrumb { display: flex; gap: 8px; font-size: 0.9rem; color: #d0dce8; margin-bottom: 14px; }
+    .breadcrumb span.sep { color: var(--gold); }
+    .page-hero h1 { font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 800; margin-bottom: 10px; }
+    .page-hero h1 span { color: var(--gold); }
+    .page-hero p { max-width: 760px; color: #e1e9f2; font-size: 1.05rem; }
+
+    main { padding: 36px 0 58px; }
+
+    .section-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--bg);
+    }
+
+    .accent-bar {
+      width: 6px;
+      height: 28px;
+      border-radius: 4px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .section-head h2 { font-size: 1.3rem; color: var(--navy); font-weight: 800; }
+    .section-head p { font-size: 0.9rem; color: var(--muted); }
+
+    .principal-quote {
+      background: #fffdf6;
+      border: 1px solid #ead693;
+      border-right: 5px solid var(--gold);
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+
+    .principal-quote p {
+      font-size: 0.98rem;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .principal-sign {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 0.94rem;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .info-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    .info-card h3 { font-size: 1.12rem; color: var(--navy); font-weight: 800; margin-bottom: 8px; }
+    .info-card p { font-size: 0.94rem; color: var(--muted); }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .value-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .value-card h3 { font-size: 1.06rem; color: var(--navy); font-weight: 800; margin-bottom: 6px; }
+    .value-card p { font-size: 0.92rem; color: var(--muted); }
+
+    .honor-badge {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: #7c5d09;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 2px 10px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+
+    footer.site-footer {
+      background: var(--navy-dark);
+      color: #d8e2ec;
+      padding: 34px 0 22px;
+      border-top: 4px solid var(--gold);
+    }
+
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px; margin-bottom: 24px; }
+    .footer-col h4 { color: var(--gold); font-size: 1.05rem; margin-bottom: 10px; font-weight: 800; }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 6px; font-size: 0.92rem; }
+    .footer-col a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #a9bacb;
+    }
+
+    @media (max-width: 768px) {
+      .header-inner { flex-direction: column; align-items: flex-start; gap: 10px; }
+      header.site-header nav.main-nav { width: 100%; gap: 6px; }
+      header.site-header nav.main-nav a { padding: 7px 11px; font-size: 0.84rem; }
+      .section-box { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-badge">
+        <span class="gold-dot"></span>
+        <span>مدرسة دير أبي سعيد الثانوية للبنين — التعريف بالمدرسة</span>
+      </div>
+      <div>لواء الكورة — محافظة إربد</div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-title">مدرسة دير أبي سعيد الثانوية للبنين</div>
+        <div class="brand-sub">عن المدرسة ومسيرتها التعليمية</div>
+      </a>
+
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="index.html">الرئيسية</a>
+        <a href="about.html" class="active">عن المدرسة</a>
+        <a href="news.html">الأخبار والأنشطة</a>
+        <a href="schedule.html">الجداول والدوام</a>
+        <a href="suggestions.html">اقتراحات وشكاوى</a>
+        <a href="contact.html">تواصل معنا</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">الرئيسية</a>
+        <span class="sep">/</span>
+        <span>عن المدرسة</span>
+      </div>
+      <h1>عن <span>مدرسة دير أبي سعيد الثانوية للبنين</span></h1>
+      <p>
+        نستعرض في هذه الصفحة رؤية المدرسة ورسالتها وقيمها التربوية وكلمة الإدارة ولوحة الشرف للطلبة المتفوقين.
+      </p>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="section-box">
+      <div class="section-head">
+        <span class="accent-bar"></span>
+        <div>
+          <h2>كلمة إدارة المدرسة</h2>
+          <p>رسالة ترحيبية للطلبة وأولياء الأمور والمجتمع المحلي</p>
+        </div>
+      </div>
+
+      <div class="principal-quote">
+        <p>
+          أبناءنا الطلبة وأولياء الأمور الكرام، نرحب بكم في بوابة مدرسة دير أبي سعيد الثانوية للبنين. نعمل معاً بروح الفريق والانضباط لتوفير بيئة تعليمية داعمة للتميز الأكاديمي وبناء الشخصية الواعية والمعتزة بقيمها ومجتمعها.
+        </p>
+        <div class="principal-sign">By: إدارة مدرسة دير أبي سعيد الثانوية للبنين</div>
+      </div>
+    </section>
+
+    <section class="section-box">
+      <div class="section-head">
+        <span class="accent-bar"></span>
+        <div>
+          <h2>الرؤية والرسالة</h2>
+          <p>التوجه التربوي والأكاديمي لمدرسة دير أبي سعيد الثانوية للبنين</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="info-card">
+          <h3>رؤيتنا</h3>
+          <p>
+            أن تكون مدرسة دير أبي سعيد الثانوية للبنين نموذجاً تربوياً وتعليمياً متميزاً في تنمية قدرات الطلبة العلمية والعملية وتعزيز قيم الانتماء والمسؤولية.
+          </p>
+        </div>
+        <div class="info-card">
+          <h3>رسالتنا</h3>
+          <p>
+            تقديم تعليم نوعي ومنظم في بيئة مدرسية محفزة وآمنة، تعتمد على المتابعة الصفية الجادة والانضباط السلوكي والشراكة الفاعلة مع الأسرة والمجتمع.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-box">
+      <div class="section-head">
+        <span class="accent-bar"></span>
+        <div>
+          <h2>قيمنا التربوية</h2>
+          <p>المبادئ التي نعمل عليها يومياً داخل المدرسة</p>
+        </div>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-card">
+          <h3>الجد والاجتهاد</h3>
+          <p>تشجيع الطلبة على التحصيل العلمي المنتظم وتطوير مهارات التفكير والبحث.</p>
+        </div>
+        <div class="value-card">
+          <h3>الالتزام والانضباط</h3>
+          <p>احترام مواعيد الدوام والحصص والقواعد المدرسية بروح المسؤولية الذاتية.</p>
+        </div>
+        <div class="value-card">
+          <h3>الاحترام والتعاون</h3>
+          <p>بناء علاقات إيجابية قائمة على الاحترام المتبادل والعمل الجماعي بين الطلبة والمعلمين.</p>
+        </div>
+        <div class="value-card">
+          <h3>الانتماء والمواطنة</h3>
+          <p>تعزيز ارتباط الطلبة بقيم مجتمعهم المحلي وواجبهم تجاه وطنهم.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-box">
+      <div class="section-head">
+        <span class="accent-bar"></span>
+        <div>
+          <h2>لوحة الشرف والتميز</h2>
+          <p>تكريم الجهود المتميزة في التحصيل والمواظبة والمشاركة المدرسية</p>
+        </div>
+      </div>
+
+      <div class="values-grid">
+        <div class="value-card">
+          <span class="honor-badge">التميز الأكاديمي</span>
+          <h3>المتفوقون في التحصيل</h3>
+          <p>تقدير الطلبة الملتزمين بالمتابعة الصفية وحل الواجبات وتحقيق نتائج مميزة.</p>
+        </div>
+        <div class="value-card">
+          <span class="honor-badge">الانضباط المدرسي</span>
+          <h3>المواظبة والالتزام</h3>
+          <p>إبراز نماذج الطلبة الملتزمين بالدوام المبكر والسلوك الإيجابي المستمر.</p>
+        </div>
+        <div class="value-card">
+          <span class="honor-badge">الأنشطة والمبادرات</span>
+          <h3>المشاركة الفاعلة</h3>
+          <p>تشجيع الطلبة المشاركين في الأنشطة الثقافية والرياضية والخدمة المدرسية.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>مدرسة دير أبي سعيد الثانوية للبنين</h4>
+          <p>التزام مستمر بالتميز التربوي والتعليمي ورعاية الطلبة.</p>
+        </div>
+        <div class="footer-col">
+          <h4>روابط سريعة</h4>
+          <ul>
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="about.html">عن المدرسة</a></li>
+            <li><a href="news.html">الأخبار والأنشطة</a></li>
+            <li><a href="schedule.html">الجداول والدوام</a></li>
+            <li><a href="suggestions.html">اقتراحات وشكاوى</a></li>
+            <li><a href="contact.html">تواصل معنا</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>الموقع والتواصل</h4>
+          <ul>
+            <li>دير أبي سعيد — لواء الكورة</li>
+            <li>البريد: ahmadessa600@gmail.com</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>جميع الحقوق محفوظة &copy; مدرسة دير أبي سعيد الثانوية للبنين</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

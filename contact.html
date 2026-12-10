@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تواصل معنا | مدرسة دير أبي سعيد الثانوية للبنين</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0F2942;
+      --navy-dark: #091a2b;
+      --navy-light: #193f63;
+      --gold: #D4AF37;
+      --gold-soft: #f5ebd0;
+      --gold-hover: #be9821;
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --text: #182635;
+      --muted: #5c6d7e;
+      --border: #dfe6ee;
+      --success-bg: #eef7f1;
+      --success-text: #1b6b3a;
+      --error-bg: #fdf0f0;
+      --error-text: #9b2226;
+      --shadow: 0 10px 28px rgba(15, 41, 66, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      direction: rtl;
+    }
+
+    h1, h2, h3, h4, .brand-title, .btn, .faq-question, label {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: var(--navy-dark);
+      color: #e6edf5;
+      font-size: 0.9rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+    }
+
+    .topbar-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .gold-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: inline-block;
+    }
+
+    /* شريط التنقل الموحد */
+    header.site-header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 18px rgba(9, 26, 43, 0.22);
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+      padding: 12px 0;
+      min-width: 0;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      flex-shrink: 0;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--gold);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    header.site-header nav.main-nav {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 6px;
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    header.site-header nav.main-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    header.site-header nav.main-nav a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      line-height: 1.2;
+      color: #e8eef5;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    header.site-header nav.main-nav a:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    header.site-header nav.main-nav a.active {
+      background: var(--gold);
+      color: var(--navy-dark);
+    }
+
+    .page-hero {
+      background: linear-gradient(125deg, var(--navy-dark) 0%, var(--navy) 65%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 46px 0 42px;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: #d0dce8;
+      margin-bottom: 14px;
+    }
+
+    .breadcrumb span.sep {
+      color: var(--gold);
+    }
+
+    .page-hero h1 {
+      font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .page-hero h1 span {
+      color: var(--gold);
+    }
+
+    .page-hero p {
+      max-width: 760px;
+      color: #e1e9f2;
+      font-size: 1.05rem;
+    }
+
+    main {
+      padding: 36px 0 56px;
+    }
+
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .channel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease;
+    }
+
+    .channel-card:hover {
+      border-top-color: var(--gold);
+    }
+
+    .channel-tag {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: #7c5d09;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+
+    .channel-card h2 {
+      font-size: 1.12rem;
+      color: var(--navy);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .channel-value {
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      word-break: break-word;
+    }
+
+    .channel-note {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .contact-split {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .section-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--bg);
+    }
+
+    .accent-bar {
+      width: 6px;
+      height: 28px;
+      border-radius: 4px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .section-head h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .section-head p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    input.form-control,
+    select.form-control,
+    textarea.form-control {
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid #cad5e2;
+      background: #fff;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    textarea.form-control {
+      min-height: 125px;
+      resize: vertical;
+    }
+
+    input.form-control:focus,
+    select.form-control:focus,
+    textarea.form-control:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(15, 41, 66, 0.12);
+    }
+
+    .form-actions {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      border: 2px solid var(--navy);
+      padding: 11px 22px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--navy-light);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy-dark);
+      border: 2px solid var(--gold);
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-hover);
+    }
+
+    .alert-box {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid #b8dec6;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .alert-box.show {
+      display: block;
+    }
+
+    .alert-box.error {
+      background: var(--error-bg);
+      color: var(--error-text);
+      border-color: #f1bcbc;
+    }
+
+    .hours-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .hours-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg);
+      padding: 11px 14px;
+      border-radius: 10px;
+      border-right: 4px solid var(--gold);
+      font-size: 0.92rem;
+    }
+
+    .hours-item strong {
+      color: var(--navy);
+    }
+
+    .office-box {
+      background: #fdf9ec;
+      border: 1px solid #ebd794;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .office-box strong {
+      color: var(--navy);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      background: #fff;
+      border: none;
+      padding: 14px 16px;
+      text-align: right;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: var(--navy);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .faq-question:hover {
+      background: #fdf9ec;
+    }
+
+    .faq-icon {
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 12px 16px 15px;
+      font-size: 0.93rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    footer.site-footer {
+      background: var(--navy-dark);
+      color: #d8e2ec;
+      padding: 34px 0 22px;
+      border-top: 4px solid var(--gold);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .footer-col h4 {
+      color: var(--gold);
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col li {
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+
+    .footer-col a:hover {
+      color: var(--gold);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #a9bacb;
+    }
+
+    @media (max-width: 900px) {
+      .contact-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+
+      header.site-header nav.main-nav {
+        width: 100%;
+        gap: 6px;
+      }
+
+      header.site-header nav.main-nav a {
+        padding: 7px 11px;
+        font-size: 0.84rem;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-box {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-badge">
+        <span class="gold-dot"></span>
+        <span>مدرسة دير أبي سعيد الثانوية للبنين — مكتب التواصل والإدارة</span>
+      </div>
+      <div>استقبال الاستفسارات والمراجعات خلال الدوام الرسمي</div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-title">مدرسة دير أبي سعيد الثانوية للبنين</div>
+        <div class="brand-sub">التواصل والمتابعة الإدارية</div>
+      </a>
+
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="index.html">الرئيسية</a>
+        <a href="about.html">عن المدرسة</a>
+        <a href="news.html">الأخبار والأنشطة</a>
+        <a href="schedule.html">الجداول والدوام</a>
+        <a href="suggestions.html">اقتراحات وشكاوى</a>
+        <a href="contact.html" class="active">تواصل معنا</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">الرئيسية</a>
+        <span class="sep">/</span>
+        <span>تواصل معنا</span>
+      </div>
+      <h1>تواصل مع <span>إدارة المدرسة</span></h1>
+      <p>
+        نرحب بتواصل أولياء الأمور والطلبة والمجتمع المحلي مع مدرسة دير أبي سعيد الثانوية للبنين لمتابعة الشؤون الأكاديمية، الجداول، والاستفسارات الإدارية.
+      </p>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="channels-grid" aria-label="قنوات التواصل">
+      <div class="channel-card">
+        <span class="channel-tag">الموقع الجغرافي</span>
+        <h2>دير أبي سعيد</h2>
+        <div class="channel-value">لواء الكورة — محافظة إربد</div>
+        <div class="channel-note">مقر مدرسة دير أبي سعيد الثانوية للبنين</div>
+      </div>
+
+      <div class="channel-card">
+        <span class="channel-tag">الهاتف الإداري</span>
+        <h2>الخط الإداري للمدرسة</h2>
+        <div class="channel-value">07 7727 2673</div>
+        <div class="channel-note">متاح خلال ساعات الدوام الرسمي من الأحد إلى الخميس</div>
+      </div>
+
+      <div class="channel-card">
+        <span class="channel-tag">البريد الإلكتروني</span>
+        <h2>المراسلات الرسمية</h2>
+        <div class="channel-value">ahmadessa600@gmail.com</div>
+        <div class="channel-note">يستقبل رسائل النموذج مباشرة على الجيميل</div>
+      </div>
+
+      <div class="channel-card">
+        <span class="channel-tag">أوقات المراجعة</span>
+        <h2>استقبال أولياء الأمور</h2>
+        <div class="channel-value">الأحد – الخميس • 08:30 ص – 01:00 م</div>
+        <div class="channel-note">يُفضل التنسيق المسبق لحجز موعد مع الإدارة</div>
+      </div>
+    </section>
+
+    <section class="contact-split">
+      <div class="section-box">
+        <div class="section-head">
+          <span class="accent-bar"></span>
+          <div>
+            <h2>إرسال رسالة أو استفسار</h2>
+          </div>
+        </div>
+
+        <form id="contactForm" action="https://formsubmit.co/ajax/ahmadessa600@gmail.com" method="POST">
+          <input type="hidden" name="_subject" value="رسالة جديدة من موقع مدرسة دير أبي سعيد الثانوية للبنين" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="senderName">الاسم الكامل *</label>
+              <input type="text" id="senderName" name="الاسم الكامل" class="form-control" placeholder="اكتب اسمك الكامل" required />
+            </div>
+
+            <div class="form-group">
+              <label for="senderRole">الصفة *</label>
+              <select id="senderRole" name="الصفة" class="form-control" required>
+                <option value="">اختر الصفة</option>
+                <option value="ولي أمر طالب">ولي أمر طالب</option>
+                <option value="طالب في المدرسة">طالب في المدرسة</option>
+                <option value="زائر / متابع">زائر / متابع</option>
+                <option value="جهة مجتمعية أو تعليمية">جهة مجتمعية أو تعليمية</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="senderPhone">رقم الهاتف *</label>
+              <input type="tel" id="senderPhone" name="رقم الهاتف" class="form-control" placeholder="07XXXXXXXX" required />
+            </div>
+
+            <div class="form-group">
+              <label for="department">القسم المعني *</label>
+              <select id="department" name="القسم المعني" class="form-control" required>
+                <option value="">اختر القسم</option>
+                <option value="الإدارة المدرسية">الإدارة المدرسية</option>
+                <option value="الشؤون الأكاديمية والجداول">الشؤون الأكاديمية والجداول</option>
+                <option value="الإرشاد التربوي والطلابي">الإرشاد التربوي والطلابي</option>
+                <option value="الأنشطة والمناسبات">الأنشطة والمناسبات</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label for="subject">عنوان الرسالة *</label>
+              <input type="text" id="subject" name="عنوان الرسالة" class="form-control" placeholder="مثال: استفسار عن جدول الامتحانات أو مراجعة الإدارة" required />
+            </div>
+
+            <div class="form-group full">
+              <label for="message">تفاصيل الرسالة *</label>
+              <textarea id="message" name="تفاصيل الرسالة" class="form-control" placeholder="اكتب تفاصيل الاستفسار أو الملاحظة بوضوح..." required></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="submitBtn" class="btn-primary">إرسال الرسالة</button>
+            <button type="button" id="copySummaryBtn" class="btn-gold">نسخ ملخص الرسالة</button>
+          </div>
+
+          <div id="formAlert" class="alert-box" role="status"></div>
+        </form>
+      </div>
+
+      <div class="section-box">
+        <div class="section-head">
+          <span class="accent-bar"></span>
+          <div>
+            <h2>جدول مواعيد المراجعة</h2>
+            <p>مواعيد دوام الإدارة والمكاتب المدرسية</p>
+          </div>
+        </div>
+
+        <ul class="hours-list">
+          <li class="hours-item">
+            <strong>الأحد – الخميس</strong>
+            <span>08:00 ص – 01:00 م</span>
+          </li>
+          <li class="hours-item">
+            <strong>متابعة التحصيل والإرشاد</strong>
+            <span>وفق مواعيد الحصص الفارغة للمعلمين</span>
+          </li>
+          <li class="hours-item">
+            <strong>الجمعة والسبت</strong>
+            <span>عطلة نهاية الأسبوع</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section-box" aria-labelledby="faq-heading">
+      <div class="section-head">
+        <span class="accent-bar"></span>
+        <div>
+          <h2 id="faq-heading">الأسئلة الشائعة للتواصل والمراجعة</h2>
+          <p>إجابات مختصرة عن أكثر الاستفسارات تداولاً</p>
+        </div>
+      </div>
+
+      <div class="faq-list" id="faqList">
+        <div class="faq-item open">
+          <button type="button" class="faq-question">
+            <span>كيف يمكنني الاطلاع على مواعيد الحصص والامتحانات؟</span>
+            <span class="faq-icon">−</span>
+          </button>
+          <div class="faq-answer">
+            يمكنك زيارة صفحة <a href="schedule.html" style="color:var(--navy); font-weight:700; text-decoration:underline;">الجداول والدوام</a> للاطلاع على توقيت الجرس اليومي، الجدول الأسبوعي لكل صف، وجدول الامتحانات الداخلية المعتمد.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>ما أفضل وقت لمراجعة الإدارة لمتابعة وضع الطالب الدراسي؟</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            يُفضل مراجعة الإدارة خلال ساعات الدوام الصباحي من الأحد إلى الخميس، مع التنسيق مسبقاً لضمان توفر المعلم أو المرشد التربوي المعني.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question">
+            <span>أين يمكن متابعة أخبار المدرسة والأنشطة الطلابية؟</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-answer">
+            تُنشر الإعلانات والفعاليات والأنشطة المدرسية باستمرار عبر صفحة <a href="news.html" style="color:var(--navy); font-weight:700; text-decoration:underline;">الأخبار والأنشطة</a> والصفحة الرئيسية.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>مدرسة دير أبي سعيد الثانوية للبنين</h4>
+          <p>نعمل بروح الشراكة التربوية مع الأسرة والمجتمع المحلي لدعم تفوق طلبتنا وانضباطهم.</p>
+        </div>
+        <div class="footer-col">
+          <h4>روابط سريعة</h4>
+          <ul>
+            <li><a href="index.html">الصفحة الرئيسية</a></li>
+            <li><a href="about.html">عن المدرسة</a></li>
+            <li><a href="news.html">الأخبار والأنشطة</a></li>
+            <li><a href="schedule.html">الجداول والدوام</a></li>
+            <li><a href="suggestions.html">اقتراحات وشكاوى</a></li>
+            <li><a href="contact.html">تواصل معنا</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>معلومات التواصل</h4>
+          <ul>
+            <li>دير أبي سعيد — لواء الكورة</li>
+            <li>البريد: ahmadessa600@gmail.com</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>جميع الحقوق محفوظة &copy; مدرسة دير أبي سعيد الثانوية للبنين</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const contactForm = document.getElementById("contactForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const formAlert = document.getElementById("formAlert");
+    const copySummaryBtn = document.getElementById("copySummaryBtn");
+
+    function buildMessageSummary() {
+      const name = document.getElementById("senderName").value.trim() || "غير محدد";
+      const role = document.getElementById("senderRole").value || "غير محدد";
+      const phone = document.getElementById("senderPhone").value.trim() || "غير محدد";
+      const dept = document.getElementById("department").value || "غير محدد";
+      const subj = document.getElementById("subject").value.trim() || "غير محدد";
+      const msg = document.getElementById("message").value.trim() || "غير محدد";
+
+      return [
+        "مدرسة دير أبي سعيد الثانوية للبنين",
+        "الاسم: " + name,
+        "الصفة: " + role,
+        "الهاتف: " + phone,
+        "القسم: " + dept,
+        "العنوان: " + subj,
+        "الرسالة: " + msg
+      ].join("\n");
+    }
+
+    contactForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = "جارٍ الإرسال...";
+      formAlert.classList.remove("show", "error");
+
+      try {
+        const formData = new FormData(contactForm);
+        const response = await fetch(contactForm.action, {
+          method: "POST",
+          body: formData,
+          headers: { Accept: "application/json" }
+        });
+
+        const result = await response.json();
+        if (response.ok && (result.success === "true" || result.success === true)) {
+          formAlert.textContent = "تم إرسال الرسالة بنجاح إلى البريد الإلكتروني للمدرسة. شكرًا لتواصلك معنا.";
+          formAlert.classList.add("show");
+          contactForm.reset();
+        } else {
+          throw new Error("Send failed");
+        }
+      } catch {
+        formAlert.textContent = "حدث خطأ أثناء إرسال الرسالة. يرجى المحاولة مرة أخرى أو نسخ ملخص الرسالة يدويًا وإرساله عبر البريد الإلكتروني.";
+        formAlert.classList.add("show", "error");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "إرسال الرسالة إلى الجيميل";
+      }
+    });
+
+    copySummaryBtn.addEventListener("click", async () => {
+      const summary = buildMessageSummary();
+      formAlert.classList.remove("error");
+      try {
+        await navigator.clipboard.writeText(summary);
+        formAlert.textContent = "تم نسخ ملخص الرسالة إلى الحافظة بنجاح.";
+      } catch {
+        formAlert.textContent = "تم إعداد ملخص الرسالة؛ يمكنك نسخه يدوياً من الحقول المدخلة.";
+      }
+      formAlert.classList.add("show");
+    });
+
+    document.getElementById("faqList").addEventListener("click", (e) => {
+      const btn = e.target.closest(".faq-question");
+      if (!btn) return;
+      const item = btn.closest(".faq-item");
+      item.classList.toggle("open");
+      const icon = btn.querySelector(".faq-icon");
+      icon.textContent = item.classList.contains("open") ? "−" : "+";
+    });
+  </script>
+</body>
+</html>

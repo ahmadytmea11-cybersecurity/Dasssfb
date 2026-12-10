@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الجداول والدوام | مدرسة دير أبي سعيد الثانوية للبنين</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0F2942;
+      --navy-dark: #091a2b;
+      --navy-light: #193f63;
+      --gold: #D4AF37;
+      --gold-soft: #f5ebd0;
+      --gold-hover: #be9821;
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --text: #182635;
+      --muted: #5c6d7e;
+      --border: #dfe6ee;
+      --shadow: 0 10px 28px rgba(15, 41, 66, 0.08);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      direction: rtl;
+    }
+
+    h1, h2, h3, h4, .brand-title, .btn, .tab-btn, .filter-btn, th {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: var(--navy-dark);
+      color: #e6edf5;
+      font-size: 0.9rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+    }
+
+    .topbar-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .gold-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: inline-block;
+    }
+
+    /* شريط التنقل الموحد */
+    header.site-header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 18px rgba(9, 26, 43, 0.22);
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+      padding: 12px 0;
+      min-width: 0;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      flex-shrink: 0;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--gold);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    header.site-header nav.main-nav {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 6px;
+      max-width: 100%;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    header.site-header nav.main-nav::-webkit-scrollbar { display: none; }
+
+    header.site-header nav.main-nav a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      line-height: 1.2;
+      color: #e8eef5;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    header.site-header nav.main-nav a:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    header.site-header nav.main-nav a.active {
+      background: var(--gold);
+      color: var(--navy-dark);
+    }
+
+    .page-hero {
+      background: linear-gradient(125deg, var(--navy-dark) 0%, var(--navy) 65%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 46px 0 42px;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .breadcrumb {
+      display: flex;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: #d0dce8;
+      margin-bottom: 14px;
+    }
+
+    .breadcrumb span.sep { color: var(--gold); }
+
+    .page-hero h1 {
+      font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .page-hero h1 span { color: var(--gold); }
+
+    .page-hero p {
+      max-width: 760px;
+      color: #e1e9f2;
+      font-size: 1.05rem;
+    }
+
+    main { padding: 36px 0 58px; }
+
+    .section-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--bg);
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .accent-bar {
+      width: 6px;
+      height: 28px;
+      border-radius: 4px;
+      background: var(--gold);
+    }
+
+    .section-head h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .section-head p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .bells-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+
+    .bell-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 12px;
+      padding: 15px;
+      transition: border-color 0.2s ease;
+    }
+
+    .bell-card.break-card {
+      border-top-color: var(--gold);
+      background: #fffdf6;
+    }
+
+    .bell-card:hover { border-top-color: var(--gold); }
+
+    .bell-label {
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 1rem;
+      margin-bottom: 5px;
+    }
+
+    .bell-time {
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      color: #7c5d09;
+      background: var(--gold-soft);
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 0.86rem;
+      margin-bottom: 6px;
+    }
+
+    .bell-note {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg);
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .control-label {
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 0.95rem;
+    }
+
+    select.form-select, input.form-input {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid #c9d4e0;
+      background: #fff;
+      color: var(--text);
+      font-size: 0.94rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    select.form-select:focus, input.form-input:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(15, 41, 66, 0.12);
+    }
+
+    .day-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .tab-btn:hover { border-color: var(--gold); }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .btn-print {
+      background: var(--gold);
+      color: var(--navy-dark);
+      border: none;
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-print:hover { background: var(--gold-hover); }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 520px;
+      background: #fff;
+    }
+
+    thead th {
+      background: var(--navy);
+      color: #fff;
+      padding: 13px 14px;
+      text-align: right;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+      vertical-align: middle;
+    }
+
+    tbody tr:nth-child(even) { background: #fafbfd; }
+    tbody tr:hover { background: #fdf9ec; }
+
+    .period-pill {
+      display: inline-block;
+      background: var(--navy);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 3px 10px;
+      border-radius: 7px;
+    }
+
+    .subject-name {
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .grade-tag {
+      display: inline-block;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .filters-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--gold);
+      color: var(--navy-dark);
+      border-color: var(--gold);
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .note-card {
+      border-right: 4px solid var(--gold);
+      background: var(--bg);
+      padding: 16px 18px;
+      border-radius: 10px;
+    }
+
+    .note-card h3 {
+      font-size: 1.05rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+
+    .note-card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    footer.site-footer {
+      background: var(--navy-dark);
+      color: #d8e2ec;
+      padding: 34px 0 22px;
+      border-top: 4px solid var(--gold);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .footer-col h4 {
+      color: var(--gold);
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 6px; font-size: 0.92rem; }
+    .footer-col a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #a9bacb;
+    }
+
+    @media (max-width: 768px) {
+      .header-inner { flex-direction: column; align-items: flex-start; gap: 10px; }
+      header.site-header nav.main-nav { width: 100%; gap: 6px; }
+      header.site-header nav.main-nav a { padding: 7px 11px; font-size: 0.84rem; }
+      .section-box { padding: 18px; }
+    }
+
+    @media print {
+      .topbar, header.site-header, .controls-bar, .filters-row, .btn-print, footer.site-footer {
+        display: none !important;
+      }
+      body { background: #fff; }
+      .section-box { box-shadow: none; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-badge">
+        <span class="gold-dot"></span>
+        <span>مدرسة دير أبي سعيد الثانوية للبنين — الجداول والدوام</span>
+      </div>
+      <div>الحصة 35 دقيقة — فرصة واحدة (15 دقيقة)</div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-title">مدرسة دير أبي سعيد الثانوية للبنين</div>
+        <div class="brand-sub">تنظيم الحصص والاختبارات (الرابع – العاشر)</div>
+      </a>
+
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="index.html">الرئيسية</a>
+        <a href="about.html">عن المدرسة</a>
+        <a href="news.html">الأخبار والأنشطة</a>
+        <a href="schedule.html" class="active">الجداول والدوام</a>
+        <a href="suggestions.html">اقتراحات وشكاوى</a>
+        <a href="contact.html">تواصل معنا</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">الرئيسية</a>
+        <span class="sep">/</span>
+        <span>الجداول والدوام</span>
+      </div>
+      <h1>الجداول الدراسية و<span>مواعيد الدوام</span></h1>
+      <p>
+        اطلع على مواعيد الجرس اليومي (35 دقيقة للحصة وفرصة واحدة 15 دقيقة)، الجداول الأسبوعية من الصف الرابع إلى العاشر، وبرنامج امتحانات نهاية الفصل الدراسي الأول 2026/2027 في مدرسة دير أبي سعيد الثانوية للبنين.
+      </p>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <section class="section-box" aria-labelledby="bells-heading">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="accent-bar"></span>
+          <div>
+            <h2 id="bells-heading">مواعيد الجرس والحصص اليومية</h2>
+            <p id="bellsSubtitle">مدة الحصة 35 دقيقة — فرصة واحدة مدتها 15 دقيقة</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bells-grid" id="bellsGrid"></div>
+    </section>
+
+    <section class="section-box" aria-labelledby="weekly-heading">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="accent-bar"></span>
+          <div>
+            <h2 id="weekly-heading">الجدول الأسبوعي للصفوف (الرابع – العاشر)</h2>
+            <p id="weeklySubtitle">الصف الرابع والخامس: حتى الحصة السادسة — الصف السادس إلى العاشر: حتى الحصة السابعة</p>
+          </div>
+        </div>
+        <button type="button" class="btn-print" onclick="window.print()">طباعة الجدول</button>
+      </div>
+
+      <div class="controls-bar">
+        <div class="control-group">
+          <label for="gradeSelect" class="control-label">الصف الدراسي:</label>
+          <select id="gradeSelect" class="form-select">
+            <option value="grade4">الصف الرابع (6 حصص)</option>
+            <option value="grade5">الصف الخامس (6 حصص)</option>
+            <option value="grade6">الصف السادس (7 حصص)</option>
+            <option value="grade7">الصف السابع (7 حصص)</option>
+            <option value="grade8">الصف الثامن (7 حصص)</option>
+            <option value="grade9">الصف التاسع (7 حصص)</option>
+            <option value="grade10" selected>الصف العاشر (7 حصص)</option>
+          </select>
+        </div>
+
+        <div class="day-tabs" id="dayTabs" role="tablist" aria-label="أيام الأسبوع">
+          <button type="button" class="tab-btn active" data-day="الأحد">الأحد</button>
+          <button type="button" class="tab-btn" data-day="الإثنين">الإثنين</button>
+          <button type="button" class="tab-btn" data-day="الثلاثاء">الثلاثاء</button>
+          <button type="button" class="tab-btn" data-day="الأربعاء">الأربعاء</button>
+          <button type="button" class="tab-btn" data-day="الخميس">الخميس</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الحصة</th>
+              <th>الوقت</th>
+              <th>المادة الدراسية</th>
+            </tr>
+          </thead>
+          <tbody id="weeklyTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-box" aria-labelledby="exams-heading">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="accent-bar"></span>
+          <div>
+            <h2 id="exams-heading">برنامج امتحانات نهاية الفصل الدراسي الأول 2026/2027</h2>
+            <p>مواعيد الامتحانات النهائية حسب اليوم والتاريخ والصف والمادة</p>
+            <p>*يرجى اختيار صفك لأن تلقائيا يتم إختيار "جميع الصفوف"</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="filters-row">
+        <div class="filter-pills" id="examFilters">
+          <button type="button" class="filter-btn active" data-filter="all">جميع الصفوف</button>
+          <button type="button" class="filter-btn" data-filter="الرابع">الرابع</button>
+          <button type="button" class="filter-btn" data-filter="الخامس">الخامس</button>
+          <button type="button" class="filter-btn" data-filter="السادس">السادس</button>
+          <button type="button" class="filter-btn" data-filter="السابع">السابع</button>
+          <button type="button" class="filter-btn" data-filter="الثامن">الثامن</button>
+          <button type="button" class="filter-btn" data-filter="التاسع">التاسع</button>
+          <button type="button" class="filter-btn" data-filter="العاشر">العاشر</button>
+          <button type="button" class="filter-btn" data-filter="الأول ثانوي">الأول ثانوي</button>
+        </div>
+
+        <input
+          type="search"
+          id="examSearch"
+          class="form-input"
+          placeholder="ابحث باسم المادة أو اليوم أو التاريخ..."
+          aria-label="البحث في جدول الامتحانات"
+        />
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>اليوم</th>
+              <th>التاريخ</th>
+              <th>الصف</th>
+              <th>المادة</th>
+              <th>ملاحظات / الجلسة</th>
+            </tr>
+          </thead>
+          <tbody id="examsTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-box" aria-labelledby="notes-heading">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="accent-bar"></span>
+          <div>
+            <h2 id="notes-heading">إرشادات الالتزام بالدوام</h2>
+            <p>ضوابط تنظيمية مهمة للطلبة وأولياء الأمور</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="notes-grid">
+        <div class="note-card">
+          <h3>الانضباط الصباحي</h3>
+          <p>يُرجى التواجد داخل حرم مدرسة دير أبي سعيد الثانوية للبنين قبل الساعة 07:45 صباحاً للمشاركة في الطابور الصباحي.</p>
+        </div>
+        <div class="note-card">
+          <h3>الفرصة والانتقال بين الحصص</h3>
+          <p>تُقام فرصة واحدة مدتها 15 دقيقة (09:45 – 10:00 ص)، ويتم العودة إلى الصفوف فور قرع الجرس لأن مدة كل حصة 35 دقيقة.</p>
+        </div>
+        <div class="note-card">
+          <h3>الاستئذان والغياب</h3>
+          <p>تتم مراجعة الإدارة في حالات الضرورة أو الاستئذان وفق الأصول المعتمدة لإثبات الأعذار الرسمية.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>مدرسة دير أبي سعيد الثانوية للبنين</h4>
+          <p>مؤسسة تعليمية تُعنى بالتحصيل الأكاديمي وبناء الشخصية القيادية والانضباط المدرسي للطلبة.</p>
+        </div>
+        <div class="footer-col">
+          <h4>روابط الموقع</h4>
+          <ul>
+            <li><a href="index.html">الصفحة الرئيسية</a></li>
+            <li><a href="about.html">عن المدرسة</a></li>
+            <li><a href="news.html">الأخبار والأنشطة</a></li>
+            <li><a href="schedule.html">الجداول والدوام</a></li>
+            <li><a href="suggestions.html">اقتراحات وشكاوى</a></li>
+            <li><a href="contact.html">تواصل معنا</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>أوقات الدوام الإداري</h4>
+          <ul>
+            <li>الأحد – الخميس: 07:45 ص – 01:30 م</li>
+            <li>استقبال المراجعين حسب المواعيد المقررة</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>جميع الحقوق محفوظة &copy; مدرسة دير أبي سعيد الثانوية للبنين</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const sixPeriodSlots = [
+      { period: "الأولى", time: "08:00 – 08:35 ص" },
+      { period: "الثانية", time: "08:35 – 09:10 ص" },
+      { period: "الثالثة", time: "09:10 – 09:45 ص" },
+      { period: "الرابعة", time: "10:00 – 10:35 ص" },
+      { period: "الخامسة", time: "10:35 – 11:10 ص" },
+      { period: "السادسة", time: "11:10 – 11:45 ص" }
+    ];
+
+    const sevenPeriodSlots = [
+      ...sixPeriodSlots,
+      { period: "السابعة", time: "11:45 – 12:20 م" }
+    ];
+
+    const schedulesData = {
+      "grade4": {
+        periodsCount: 6,
+        label: "الصف الرابع (6 حصص)",
+        days: {
+          "الأحد": ["اللغة العربية", "الرياضيات", "التربية الإسلامية", "اللغة الإنجليزية", "العلوم", "التربية الاجتماعية"],
+          "الإثنين": ["الرياضيات", "اللغة العربية", "اللغة الإنجليزية", "العلوم", "التربية الرياضية", "التربية الفنية"],
+          "الثلاثاء": ["اللغة العربية", "الرياضيات", "التربية الإسلامية", "اللغة الإنجليزية", "التربية الاجتماعية", "الحاسوب"],
+          "الأربعاء": ["العلوم", "اللغة العربية", "الرياضيات", "اللغة الإنجليزية", "التربية الإسلامية", "التربية المهنية"],
+          "الخميس": ["اللغة العربية", "الرياضيات", "اللغة الإنجليزية", "العلوم", "التربية الاجتماعية", "إرشاد وتربية"]
+        }
+      },
+      "grade5": {
+        periodsCount: 6,
+        label: "الصف الخامس (6 حصص)",
+        days: {
+          "الأحد": ["الرياضيات", "اللغة العربية", "اللغة الإنجليزية", "العلوم", "التربية الإسلامية", "التربية الاجتماعية"],
+          "الإثنين": ["اللغة العربية", "الرياضيات", "العلوم", "اللغة الإنجليزية", "التربية الرياضية", "الحاسوب"],
+          "الثلاثاء": ["الرياضيات", "اللغة الإنجليزية", "اللغة العربية", "التربية الإسلامية", "التربية الاجتماعية", "التربية الفنية"],
+          "الأربعاء": ["اللغة العربية", "العلوم", "الرياضيات", "اللغة الإنجليزية", "التربية الإسلامية", "التربية المهنية"],
+          "الخميس": ["الرياضيات", "اللغة العربية", "العلوم", "اللغة الإنجليزية", "التربية الاجتماعية", "إرشاد وتربية"]
+        }
+      },
+      "grade6": {
+        periodsCount: 7,
+        label: "الصف السادس (7 حصص)",
+        days: {
+          "الأحد": ["اللغة العربية", "الرياضيات", "العلوم", "اللغة الإنجليزية", "التربية الإسلامية", "التربية الاجتماعية", "الحاسوب"],
+          "الإثنين": ["الرياضيات", "اللغة الإنجليزية", "اللغة العربية", "العلوم", "التربية الرياضية", "التربية المهنية", "التربية الفنية"],
+          "الثلاثاء": ["العلوم", "اللغة العربية", "الرياضيات", "اللغة الإنجليزية", "التربية الاجتماعية", "التربية الإسلامية", "مراجعة"],
+          "الأربعاء": ["الرياضيات", "اللغة العربية", "اللغة الإنجليزية", "التربية الإسلامية", "العلوم", "الحاسوب", "التربية الاجتماعية"],
+          "الخميس": ["اللغة العربية", "الرياضيات", "العلوم", "اللغة الإنجليزية", "التربية الاجتماعية", "التربية الإسلامية", "إرشاد وتربية"]
+        }
+      },
+      "grade7": {
+        periodsCount: 7,
+        label: "الصف السابع (7 حصص)",
+        days: {
+          "الأحد": ["الرياضيات", "اللغة العربية", "اللغة الإنجليزية", "العلوم", "التربية الإسلامية", "التاريخ", "الحاسوب"],
+          "الإثنين": ["اللغة العربية", "الرياضيات", "العلوم", "اللغة الإنجليزية", "الجغرافيا", "التربية الرياضية", "التربية الوطنية"],
+          "الثلاثاء": ["الرياضيات", "اللغة الإنجليزية", "اللغة العربية", "العلوم", "التربية الإسلامية", "التاريخ", "التربية المهنية"],
+          "الأربعاء": ["اللغة العربية", "الرياضيات", "التاريخ", "اللغة الإنجليزية", "العلوم", "التربية الوطنية", "الجغرافيا"],
+          "الخميس": ["الرياضيات", "اللغة العربية", "الغة الإنجليزية", "العلوم", "الجغرافيا", "التربية الإسلامية", "إرشاد وتربية"]
+        }
+      },
+      "grade8": {
+        periodsCount: 7,
+        label: "الصف الثامن (7 حصص)",
+        days: {
+          "الأحد": ["الرياضيات", "اللغة العربية", "العلوم", "اللغة الإنجليزية", "التربية الإسلامية", "الجغرافيا", "الحاسوب"],
+          "الإثنين": ["الرياضيات", "العلوم", "اللغة العربية", "اللغة الإنجليزية", "التاريخ", "التربية الرياضية", "التربية الوطنية"],
+          "الثلاثاء": ["اللغة الإنجليزية", "الرياضيات", "اللغة العربية", "العلوم", "التربية الإسلامية", "الجغرافيا", "التربية المهنية"],
+          "الأربعاء": ["العلوم", "اللغة العربية", "الرياضيات", "اللغة الإنجليزية", "التربية الوطنية", "التاريخ", "التربية الإسلامية"],
+          "الخميس": ["اللغة العربية", "الرياضيات", "العلوم", "اللغة الإنجليزية", "التاريخ", "الجغرافيا", "إرشاد وتربية"]
+        }
+      },
+      "grade9": {
+        periodsCount: 7,
+        label: "الصف التاسع (7 حصص)",
+        days: {
+          "الأحد": ["الرياضيات", "اللغة العربية", "الفيزياء", "اللغة الإنجليزية", "التربية الإسلامية", "التاريخ", "الحاسوب"],
+          "الإثنين": ["اللغة العربية", "الرياضيات", "الكيمياء", "اللغة الإنجليزية", "الجغرافيا", "التربية الرياضية", "التربية الوطنية"],
+          "الثلاثاء": ["العلوم الحياتية", "الرياضيات", "اللغة الإنجليزية", "اللغة العربية", "التربية الإسلامية", "التاريخ", "التربية المهنية"],
+          "الأربعاء": ["الرياضيات", "الفيزياء", "اللغة العربية", "اللغة الإنجليزية", "التربية الوطنية", "الكيمياء", "الجغرافيا"],
+          "الخميس": ["اللغة العربية", "الرياضيات", "الكيمياء", "اللغة الإنجليزية", "العلوم الحياتية", "التربية الإسلامية", "إرشاد وتربية"]
+        }
+      },
+      "grade10": {
+        periodsCount: 7,
+        label: "الصف العاشر (7 حصص)",
+        days: {
+          "الأحد": ["الرياضيات", "اللغة العربية", "الفيزياء", "اللغة الإنجليزية", "التربية الإسلامية", "التاريخ", "الحاسوب"],
+          "الإثنين": ["الرياضيات", "الكيمياء", "اللغة العربية", "علوم الأرض والبيئة", "اللغة الإنجليزية", "التربية الرياضية", "التربية الوطنية"],
+          "الثلاثاء": ["العلوم الحياتية", "الرياضيات", "اللغة الإنجليزية", "اللغة العربية", "الجغرافيا", "الفيزياء", "الكيمياء"],
+          "الأربعاء": ["الرياضيات", "الفيزياء", "اللغة العربية", "التربية الوطنية", "اللغة الإنجليزية", "التربية الإسلامية", "علوم الأرض والبيئة"],
+          "الخميس": ["اللغة العربية", "الرياضيات", "الكيمياء", "اللغة الإنجليزية", "العلوم الحياتية", "التاريخ", "إرشاد وتربية"]
+        }
+      }
+    };
+
+    const examsData = [
+      { day: "الأربعاء", date: "09/12/2026", grade: "العاشر", subject: "فن", note: "امتحان نهاية الفصل" },
+      { day: "الأربعاء", date: "09/12/2026", grade: "التاسع", subject: "ثقافة مالية", note: "الجلسة الأولى" },
+      { day: "الأربعاء", date: "09/12/2026", grade: "التاسع", subject: "فن", note: "الجلسة الثانية" },
+
+      { day: "الخميس", date: "10/12/2026", grade: "الأول ثانوي", subject: "فيزياء", note: "امتحان نهاية الفصل" },
+      { day: "الخميس", date: "10/12/2026", grade: "العاشر", subject: "فيزياء", note: "امتحان نهاية الفصل" },
+      { day: "الخميس", date: "10/12/2026", grade: "التاسع", subject: "مهني", note: "الجلسة الأولى" },
+      { day: "الخميس", date: "10/12/2026", grade: "التاسع", subject: "رياضة", note: "الجلسة الثانية" },
+
+      { day: "الأحد", date: "13/12/2026", grade: "الأول ثانوي", subject: "تاريخ الأردن", note: "امتحان نهاية الفصل" },
+      { day: "الأحد", date: "13/12/2026", grade: "العاشر", subject: "التاريخ", note: "امتحان نهاية الفصل" },
+      { day: "الأحد", date: "13/12/2026", grade: "التاسع", subject: "فيزياء", note: "الجلسة الأولى" },
+      { day: "الأحد", date: "13/12/2026", grade: "الثامن", subject: "اجتماعيات", note: "امتحان نهاية الفصل" },
+      { day: "الأحد", date: "13/12/2026", grade: "السابع", subject: "اجتماعيات", note: "امتحان نهاية الفصل" },
+      { day: "الأحد", date: "13/12/2026", grade: "السادس", subject: "اجتماعيات", note: "امتحان نهاية الفصل" },
+      { day: "الأحد", date: "13/12/2026", grade: "الخامس", subject: "اجتماعيات", note: "امتحان نهاية الفصل" },
+      { day: "الأحد", date: "13/12/2026", grade: "الرابع", subject: "اجتماعيات", note: "امتحان نهاية الفصل" },
+
+      { day: "الإثنين", date: "14/12/2026", grade: "الأول ثانوي", subject: "ثقافة مالية", note: "امتحان نهاية الفصل" },
+      { day: "الإثنين", date: "14/12/2026", grade: "العاشر", subject: "حاسوب", note: "امتحان نهاية الفصل" },
+      { day: "الإثنين", date: "14/12/2026", grade: "التاسع", subject: "تاريخ", note: "الجلسة الأولى" },
+      { day: "الإثنين", date: "14/12/2026", grade: "الثامن", subject: "مهني", note: "امتحان نهاية الفصل" },
+      { day: "الإثنين", date: "14/12/2026", grade: "السابع", subject: "مهني", note: "امتحان نهاية الفصل" },
+      { day: "الإثنين", date: "14/12/2026", grade: "السادس", subject: "مهني", note: "امتحان نهاية الفصل" },
+      { day: "الإثنين", date: "14/12/2026", grade: "الخامس", subject: "مهني", note: "امتحان نهاية الفصل" },
+      { day: "الإثنين", date: "14/12/2026", grade: "الرابع", subject: "مهني", note: "امتحان نهاية الفصل" },
+
+      { day: "الثلاثاء", date: "15/12/2026", grade: "الأول ثانوي", subject: "رياضيات", note: "امتحان نهاية الفصل" },
+      { day: "الثلاثاء", date: "15/12/2026", grade: "العاشر", subject: "رياضيات", note: "امتحان نهاية الفصل" },
+      { day: "الثلاثاء", date: "15/12/2026", grade: "التاسع", subject: "رياضيات", note: "الجلسة الأولى" },
+      { day: "الثلاثاء", date: "15/12/2026", grade: "الثامن", subject: "رياضيات", note: "امتحان نهاية الفصل" },
+      { day: "الثلاثاء", date: "15/12/2026", grade: "السابع", subject: "رياضيات", note: "امتحان نهاية الفصل" },
+      { day: "الثلاثاء", date: "15/12/2026", grade: "السادس", subject: "رياضيات", note: "امتحان نهاية الفصل" },
+      { day: "الثلاثاء", date: "15/12/2026", grade: "الخامس", subject: "رياضيات", note: "امتحان نهاية الفصل" },
+      { day: "الثلاثاء", date: "15/12/2026", grade: "الرابع", subject: "رياضيات", note: "امتحان نهاية الفصل" },
+
+      { day: "الأربعاء", date: "16/12/2026", grade: "الأول ثانوي", subject: "دين", note: "امتحان نهاية الفصل" },
+      { day: "الأربعاء", date: "16/12/2026", grade: "العاشر", subject: "دين", note: "امتحان نهاية الفصل" },
+      { day: "الأربعاء", date: "16/12/2026", grade: "التاسع", subject: "دين", note: "الجلسة الأولى" },
+      { day: "الأربعاء", date: "16/12/2026", grade: "الثامن", subject: "دين", note: "امتحان نهاية الفصل" },
+      { day: "الأربعاء", date: "16/12/2026", grade: "السابع", subject: "دين", note: "امتحان نهاية الفصل" },
+      { day: "الأربعاء", date: "16/12/2026", grade: "السادس", subject: "دين", note: "امتحان نهاية الفصل" },
+      { day: "الأربعاء", date: "16/12/2026", grade: "الخامس", subject: "دين", note: "امتحان نهاية الفصل" },
+      { day: "الأربعاء", date: "16/12/2026", grade: "الرابع", subject: "دين", note: "امتحان نهاية الفصل" },
+
+      { day: "الخميس", date: "17/12/2026", grade: "الأول ثانوي", subject: "كيمياء", note: "امتحان نهاية الفصل" },
+      { day: "الخميس", date: "17/12/2026", grade: "العاشر", subject: "كيمياء", note: "امتحان نهاية الفصل" },
+      { day: "الخميس", date: "17/12/2026", grade: "التاسع", subject: "كيمياء", note: "الجلسة الأولى" },
+      { day: "الخميس", date: "17/12/2026", grade: "الثامن", subject: "علوم", note: "امتحان نهاية الفصل" },
+      { day: "الخميس", date: "17/12/2026", grade: "السابع", subject: "علوم", note: "امتحان نهاية الفصل" },
+      { day: "الخميس", date: "17/12/2026", grade: "السادس", subject: "علوم", note: "امتحان نهاية الفصل" },
+      { day: "الخميس", date: "17/12/2026", grade: "الخامس", subject: "علوم", note: "امتحان نهاية الفصل" },
+      { day: "الخميس", date: "17/12/2026", grade: "الرابع", subject: "علوم", note: "امتحان نهاية الفصل" },
+
+      { day: "السبت", date: "19/12/2026", grade: "الأول ثانوي", subject: "إنجليزي", note: "امتحان نهاية الفصل" },
+      { day: "السبت", date: "19/12/2026", grade: "العاشر", subject: "إنجليزي", note: "امتحان نهاية الفصل" },
+      { day: "السبت", date: "19/12/2026", grade: "التاسع", subject: "إنجليزي", note: "الجلسة الأولى" },
+      { day: "السبت", date: "19/12/2026", grade: "الثامن", subject: "إنجليزي", note: "امتحان نهاية الفصل" },
+      { day: "السبت", date: "19/12/2026", grade: "السابع", subject: "إنجليزي", note: "امتحان نهاية الفصل" },
+      { day: "السبت", date: "19/12/2026", grade: "السادس", subject: "إنجليزي", note: "امتحان نهاية الفصل" },
+      { day: "السبت", date: "19/12/2026", grade: "الخامس", subject: "إنجليزي", note: "امتحان نهاية الفصل" },
+      { day: "السبت", date: "19/12/2026", grade: "الرابع", subject: "إنجليزي", note: "امتحان نهاية الفصل" }
+    ];
+
+    let currentGradeKey = "grade10";
+    let currentDay = "الأحد";
+    let currentExamFilter = "all";
+    let currentExamSearch = "";
+
+    const bellsGrid = document.getElementById("bellsGrid");
+    const bellsSubtitle = document.getElementById("bellsSubtitle");
+    const weeklySubtitle = document.getElementById("weeklySubtitle");
+    const weeklyTableBody = document.getElementById("weeklyTableBody");
+    const gradeSelect = document.getElementById("gradeSelect");
+    const dayTabs = document.getElementById("dayTabs");
+    const examFilters = document.getElementById("examFilters");
+    const examSearch = document.getElementById("examSearch");
+    const examsTableBody = document.getElementById("examsTableBody");
+
+    function getBellItemsForGrade(periodsCount) {
+      const items = [
+        { label: "الاصطفاف الصباحي", time: "07:45 – 08:00 ص", note: "15 دقيقة طابور صباحي", isBreak: false },
+        { label: "الحصة الأولى", time: "08:00 – 08:35 ص", note: "35 دقيقة", isBreak: false },
+        { label: "الحصة الثانية", time: "08:35 – 09:10 ص", note: "35 دقيقة", isBreak: false },
+        { label: "الحصة الثالثة", time: "09:10 – 09:45 ص", note: "35 دقيقة", isBreak: false },
+        { label: "الفرصة اليومية", time: "09:45 – 10:00 ص", note: "فرصة واحدة (15 دقيقة)", isBreak: true },
+        { label: "الحصة الرابعة", time: "10:00 – 10:35 ص", note: "35 دقيقة", isBreak: false },
+        { label: "الحصة الخامسة", time: "10:35 – 11:10 ص", note: "35 دقيقة", isBreak: false },
+        { label: "الحصة السادسة", time: "11:10 – 11:45 ص", note: "35 دقيقة", isBreak: false }
+      ];
+
+      if (periodsCount === 7) {
+        items.push({ label: "الحصة السابعة", time: "11:45 – 12:20 م", note: "35 دقيقة", isBreak: false });
+      }
+      return items;
+    }
+
+    function renderBells() {
+      const gradeObj = schedulesData[currentGradeKey];
+      const count = gradeObj.periodsCount;
+      const items = getBellItemsForGrade(count);
+
+      bellsSubtitle.textContent =
+        count === 6
+          ? `${gradeObj.label}: الحصة 35 دقيقة — فرصة واحدة (15 دقيقة) — ينتهي الدوام 11:45 ص`
+          : `${gradeObj.label}: الحصة 35 دقيقة — فرصة واحدة (15 دقيقة) — ينتهي الدوام 12:20 م`;
+
+      bellsGrid.innerHTML = items.map(item => `
+        <div class="bell-card ${item.isBreak ? "break-card" : ""}">
+          <div class="bell-label">${item.label}</div>
+          <div class="bell-time">${item.time}</div>
+          <div class="bell-note">${item.note}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderWeeklySchedule() {
+      const gradeObj = schedulesData[currentGradeKey];
+      const slots = gradeObj.periodsCount === 6 ? sixPeriodSlots : sevenPeriodSlots;
+      const subjects = gradeObj.days[currentDay] || [];
+
+      weeklySubtitle.textContent = `${gradeObj.label} — يوم ${currentDay} (الحصة 35 دقيقة وفرصة واحدة 15 دقيقة)`;
+
+      weeklyTableBody.innerHTML = slots.map((slot, idx) => `
+        <tr>
+          <td><span class="period-pill">${slot.period}</span></td>
+          <td>${slot.time}</td>
+          <td class="subject-name">${subjects[idx] || "—"}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderExams() {
+      const q = currentExamSearch.trim().toLowerCase();
+
+      const filtered = examsData.filter(item => {
+        const matchGrade = currentExamFilter === "all" || item.grade === currentExamFilter;
+        const matchSearch =
+          !q ||
+          item.subject.toLowerCase().includes(q) ||
+          item.day.toLowerCase().includes(q) ||
+          item.date.toLowerCase().includes(q) ||
+          item.grade.toLowerCase().includes(q) ||
+          item.note.toLowerCase().includes(q);
+        return matchGrade && matchSearch;
+      });
+
+      if (!filtered.length) {
+        examsTableBody.innerHTML = `
+          <tr>
+            <td colspan="5" style="text-align:center; padding:24px; color:#5c6d7e; font-weight:700;">
+              لا توجد امتحانات مطابقة لخيارات التصفية أو البحث الحالية.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      examsTableBody.innerHTML = filtered.map(item => `
+        <tr>
+          <td><strong>${item.day}</strong></td>
+          <td>${item.date}</td>
+          <td><span class="grade-tag">${item.grade}</span></td>
+          <td class="subject-name">${item.subject}</td>
+          <td>${item.note}</td>
+        </tr>
+      `).join("");
+    }
+
+    gradeSelect.addEventListener("change", (e) => {
+      currentGradeKey = e.target.value;
+      renderBells();
+      renderWeeklySchedule();
+    });
+
+    dayTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      dayTabs.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentDay = btn.dataset.day;
+      renderWeeklySchedule();
+    });
+
+    examFilters.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      examFilters.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentExamFilter = btn.dataset.filter;
+      renderExams();
+    });
+
+    examSearch.addEventListener("input", (e) => {
+      currentExamSearch = e.target.value;
+      renderExams();
+    });
+
+    renderBells();
+    renderWeeklySchedule();
+    renderExams();
+  </script>
+</body>
+</html>
