@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تاريخ المدرسة ولوحة الشرف | مدرسة دير أبي سعيد الثانوية للبنين</title>
+  <link rel="icon" type="image/jpeg" href="images/Pictures/school-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0F2942;
+      --navy-dark: #091a2b;
+      --navy-light: #193f63;
+      --gold: #D4AF37;
+      --gold-soft: #f5ebd0;
+      --gold-hover: #be9821;
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --text: #182635;
+      --muted: #5c6d7e;
+      --border: #dfe6ee;
+      --shadow: 0 10px 28px rgba(15, 41, 66, 0.08);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body { overflow-x: hidden; }
+
+    body {
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      direction: rtl;
+    }
+
+    h1, h2, h3, h4, .brand-title, .filter-btn, th {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: var(--navy-dark);
+      color: #e6edf5;
+      font-size: 0.9rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px 12px;
+      padding: 8px 0;
+    }
+
+    .topbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topbar-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .gold-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .btn-notify {
+      background: var(--gold);
+      color: var(--navy-dark);
+      border: none;
+      padding: 4px 12px;
+      border-radius: 7px;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-notify:hover { background: var(--gold-hover); }
+
+    header.site-header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 18px rgba(9, 26, 43, 0.22);
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+      padding: 12px 0;
+      min-width: 0;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #f7f5f0;
+      border: 2px solid var(--gold);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--gold);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    header.site-header nav.main-nav {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 6px;
+      max-width: 100%;
+      overflow: visible;
+      padding-bottom: 2px;
+    }
+
+    header.site-header nav.main-nav a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      line-height: 1.2;
+      color: #e8eef5;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    header.site-header nav.main-nav a:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    header.site-header nav.main-nav a.active {
+      background: var(--gold);
+      color: var(--navy-dark);
+    }
+
+    .nav-more {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .nav-more-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      line-height: 1.2;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-more-btn:hover,
+    .nav-more.open .nav-more-btn {
+      background: rgba(212, 175, 55, 0.18);
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .nav-more-btn.has-active {
+      background: var(--gold);
+      color: var(--navy-dark);
+      border-color: var(--gold);
+    }
+
+    .nav-caret {
+      font-size: 0.78rem;
+      line-height: 1;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-more.open .nav-caret {
+      transform: rotate(180deg);
+    }
+
+    .nav-more-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 190px;
+      background: var(--navy-dark);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      border-top: 3px solid var(--gold);
+      border-radius: 11px;
+      padding: 6px;
+      box-shadow: 0 12px 28px rgba(9, 26, 43, 0.35);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 999;
+    }
+
+    .nav-more.open .nav-more-menu {
+      display: flex;
+    }
+
+    .nav-more-menu a {
+      display: flex !important;
+      align-items: center;
+      justify-content: flex-start !important;
+      width: 100%;
+      padding: 8px 12px !important;
+      border-radius: 8px;
+      font-size: 0.88rem !important;
+      color: #e8eef5 !important;
+      text-align: right;
+    }
+
+    .nav-more-menu a:hover {
+      background: rgba(255, 255, 255, 0.1) !important;
+      color: var(--gold) !important;
+      transform: none !important;
+    }
+
+    .nav-more-menu a.active {
+      background: var(--gold) !important;
+      color: var(--navy-dark) !important;
+    }
+
+    .page-hero {
+      background: linear-gradient(125deg, var(--navy-dark) 0%, var(--navy) 65%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 46px 0 42px;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: #d0dce8;
+      margin-bottom: 14px;
+    }
+
+    .breadcrumb span.sep { color: var(--gold); }
+
+    .page-hero h1 {
+      font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .page-hero h1 span { color: var(--gold); }
+
+    .page-hero p {
+      max-width: 760px;
+      color: #e1e9f2;
+      font-size: 1.05rem;
+    }
+
+    main { padding: 36px 0 58px; }
+
+    .section-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--bg);
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .accent-bar {
+      width: 6px;
+      height: 28px;
+      border-radius: 4px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .section-head h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .section-head p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .filters-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--gold);
+      color: var(--navy-dark);
+      border-color: var(--gold);
+    }
+
+    input.form-input {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid #c9d4e0;
+      background: #fff;
+      color: var(--text);
+      font-size: 0.94rem;
+      font-weight: 600;
+      outline: none;
+      min-width: 240px;
+    }
+
+    input.form-input:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(15, 41, 66, 0.12);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+      background: #fff;
+    }
+
+    thead th {
+      background: var(--navy);
+      color: #fff;
+      padding: 13px 14px;
+      text-align: right;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+      vertical-align: middle;
+    }
+
+    tbody tr:nth-child(even) { background: #fafbfd; }
+    tbody tr:hover { background: #fdf9ec; }
+
+    .num-pill {
+      display: inline-block;
+      background: var(--navy);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 2px 9px;
+      border-radius: 7px;
+    }
+
+    .principal-name {
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .stage-tag {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--navy);
+      border: 1px solid #e3c463;
+      padding: 2px 10px;
+      border-radius: 7px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    footer.site-footer {
+      background: var(--navy-dark);
+      color: #d8e2ec;
+      padding: 34px 0 22px;
+      border-top: 4px solid var(--gold);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .footer-col h4 {
+      color: var(--gold);
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 6px; font-size: 0.92rem; }
+    .footer-col a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #a9bacb;
+    }
+
+    @media (max-width: 992px) {
+      .header-inner { flex-direction: column; align-items: stretch; gap: 10px; }
+      header.site-header nav.main-nav { width: 100%; flex-wrap: wrap; }
+      .page-hero { padding: 38px 0 34px; }
+    }
+
+    @media (max-width: 768px) {
+      .topbar { font-size: 0.8rem; }
+      .topbar-inner { flex-direction: column; align-items: flex-start; gap: 6px; padding: 7px 0; }
+      .header-inner { flex-direction: column; align-items: stretch; gap: 10px; padding: 10px 0 14px; }
+      .brand { gap: 10px; }
+      .brand-logo { width: 40px; height: 40px; }
+      .brand-title { font-size: 0.96rem; white-space: normal; line-height: 1.3; }
+      .brand-sub { font-size: 0.76rem; white-space: normal; }
+      header.site-header nav.main-nav { width: 100%; flex-wrap: wrap; gap: 6px; padding-bottom: 4px; }
+      header.site-header nav.main-nav a, .nav-more-btn { padding: 6px 10px; font-size: 0.82rem; border-radius: 8px; }
+      .nav-more-menu { right: 0; left: auto; }
+      .page-hero { padding: 28px 0 24px; }
+      .page-hero h1 { font-size: 1.48rem; }
+      .page-hero p { font-size: 0.95rem; }
+      main { padding: 24px 0 56px; }
+      .section-box { padding: 16px; border-radius: 12px; }
+      .section-head h2 { font-size: 1.15rem; }
+      .filters-row { flex-direction: column; align-items: stretch; }
+      input.form-input { width: 100%; min-width: 0; }
+      .footer-grid { grid-template-columns: 1fr; gap: 12px; }
+      thead th, tbody td { padding: 10px; font-size: 0.86rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-right">
+        <div class="topbar-badge">
+          <span class="gold-dot"></span>
+          <span>مدرسة دير أبي سعيد الثانوية للبنين — البوابة الرسمية</span>
+        </div>
+        <button type="button" class="btn-notify" data-enable-notifications>تفعيل إشعارات Chrome</button>
+      </div>
+      <div>دير أبي سعيد — لواء الكورة • محافظة إربد</div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img
+          id="schoolLogoImg"
+          src="images/Pictures/school-logo.jpg"
+          alt="شعار مدرسة دير أبي سعيد الثانوية للبنين"
+          class="brand-logo"
+        />
+        <div class="brand-text">
+          <div class="brand-title">مدرسة دير أبي سعيد الثانوية للبنين</div>
+          <div class="brand-sub">التميز الأكاديمي والانضباط التربوي</div>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="index.html">الرئيسية</a>
+        <a href="about.html">عن المدرسة</a>
+        <a href="news.html">الأخبار والأنشطة</a>
+        <a href="schedule.html">الجداول والدوام</a>
+        <a href="suggestions.html">اقتراحات وشكاوى</a>
+        <a href="contact.html">تواصل معنا</a>
+
+        <div class="nav-more" id="navMore">
+          <button type="button" class="nav-more-btn has-active" id="navMoreBtn" aria-expanded="false" aria-haspopup="true">
+            <span>المزيد</span>
+            <span class="nav-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-more-menu" id="navMoreMenu" role="menu">
+            <a href="structure.html" role="menuitem">الهيكل التنظيمي</a>
+            <a href="history.html" class="active" role="menuitem">التاريخ</a>
+            <a href="honor-roll.html" role="menuitem">الشكر والتقدير وأوائل الطلبة</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html">الرئيسية</a>
+        <span class="sep">/</span>
+        <span>التاريخ</span>
+      </div>
+      <h1>لوحة شرف و<span>تاريخ المدرسة</span></h1>
+      <p>
+        سجل الإدارات المتعاقبة لمدرسة دير أبي سعيد الثانوية للبنين حسب لوحة الشرف المعتمدة، بدءاً من عام 1971 وحتى المرحلة الحالية.
+      </p>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="section-box" aria-labelledby="honor-heading">
+      <div class="section-head">
+        <div class="section-title-wrap">
+          <span class="accent-bar"></span>
+          <div>
+            <h2 id="honor-heading">لوحة شرف مدرسة دير أبي سعيد الثانوية للبنين</h2>
+            <p>تسلسل الفترات والأسماء والمرحلة الدراسية</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="filters-row">
+        <div class="filter-pills" id="stageFilters">
+          <button type="button" class="filter-btn active" data-stage="all">الكل</button>
+          <button type="button" class="filter-btn" data-stage="أساسي">أساسي</button>
+          <button type="button" class="filter-btn" data-stage="أساسي/ثانوي">أساسي/ثانوي</button>
+        </div>
+
+        <input
+          type="search"
+          id="historySearch"
+          class="form-input"
+          placeholder="ابحث بالاسم أو السنة أو المرحلة..."
+          aria-label="البحث في لوحة الشرف"
+        />
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>الاسم</th>
+              <th>من</th>
+              <th>إلى</th>
+              <th>المرحلة</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>مدرسة دير أبي سعيد الثانوية للبنين</h4>
+          <p>مؤسسة تعليمية تُعنى بالتحصيل الأكاديمي وبناء الشخصية القيادية والانضباط المدرسي للطلبة.</p>
+        </div>
+        <div class="footer-col">
+          <h4>روابط الموقع</h4>
+          <ul>
+            <li><a href="index.html">الصفحة الرئيسية</a></li>
+            <li><a href="about.html">عن المدرسة</a></li>
+            <li><a href="history.html">التاريخ</a></li>
+            <li><a href="structure.html">الهيكل التنظيمي</a></li>
+            <li><a href="news.html">الأخبار والأنشطة</a></li>
+            <li><a href="schedule.html">الجداول والدوام</a></li>
+            <li><a href="suggestions.html">اقتراحات وشكاوى</a></li>
+            <li><a href="contact.html">تواصل معنا</a></li>
+            <li><a href="honor-roll.html">الشكر والتقدير وأوائل الطلبة</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>أوقات الدوام الإداري</h4>
+          <ul>
+            <li>الأحد – الخميس: 07:45 ص – 01:30 م</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>جميع الحقوق محفوظة &copy; مدرسة دير أبي سعيد الثانوية للبنين</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const logoImg = document.getElementById("schoolLogoImg");
+      if (!logoImg) return;
+      const folderUrl = new URL("./", window.location.href).href;
+      const candidates = [
+        new URL("images/Pictures/school-logo.jpg", folderUrl).href,
+        new URL("images/Pictures/school-logo.png", folderUrl).href,
+        new URL("images/school-logo.jpg", folderUrl).href,
+        new URL("images/school-logo.png", folderUrl).href,
+        new URL("school-logo.jpg", folderUrl).href,
+        new URL("school-logo.png", folderUrl).href
+      ];
+      let idx = 0;
+      logoImg.addEventListener("error", function () {
+        idx += 1;
+        if (idx < candidates.length) {
+          logoImg.src = candidates[idx];
+        }
+      });
+    })();
+
+    (function () {
+      const navMore = document.getElementById("navMore");
+      const navMoreBtn = document.getElementById("navMoreBtn");
+      const navMoreMenu = document.getElementById("navMoreMenu");
+      if (!navMore || !navMoreBtn || !navMoreMenu) return;
+
+      const currentFile = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+      navMoreMenu.querySelectorAll("a").forEach((link) => {
+        const hrefFile = (link.getAttribute("href") || "").toLowerCase();
+        if (hrefFile === currentFile) {
+          link.classList.add("active");
+          navMoreBtn.classList.add("has-active");
+        }
+      });
+
+      function setOpen(state) {
+        navMore.classList.toggle("open", state);
+        navMoreBtn.setAttribute("aria-expanded", String(state));
+      }
+
+      navMoreBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setOpen(!navMore.classList.contains("open"));
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!navMore.contains(e.target)) {
+          setOpen(false);
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          setOpen(false);
+        }
+      });
+    })();
+
+    const honorBoardData = [
+      { num: 1, name: "كمال عبد القادر بني يونس", from: "1971", to: "1981", stage: "أساسي" },
+      { num: 2, name: "فضيل محمود فاضل هزيم", from: "1981", to: "1984", stage: "أساسي" },
+      { num: 3, name: "كمال عبد القادر بني يونس", from: "1984", to: "1985", stage: "أساسي" },
+      { num: 4, name: "نديم عباس حرب", from: "1985", to: "1987", stage: "أساسي" },
+      { num: 5, name: "أحمد حسن قطيط بني يونس", from: "1987", to: "1988", stage: "أساسي" },
+      { num: 6, name: "أحمد عبد القادر قرقز", from: "1988", to: "1992", stage: "أساسي" },
+      { num: 7, name: "هارون عبد العزيز الشريدة", from: "1992", to: "1993", stage: "أساسي" },
+      { num: 8, name: "أحمد عبد القادر قرقز", from: "1993", to: "1995", stage: "أساسي" },
+      { num: 9, name: "وليد عبد العزيز الشريدة", from: "1995", to: "1996", stage: "أساسي" },
+      { num: 10, name: "محمد محمود الفجي بني عيسى", from: "1996", to: "1998", stage: "أساسي" },
+      { num: 11, name: "مأمون عبدالله أصلان بني يونس", from: "1998", to: "2002", stage: "أساسي" },
+      { num: 12, name: "أحمد محمد كليب الشريدة", from: "2002", to: "2003", stage: "أساسي" },
+      { num: 13, name: "تيسير مصطفى حميدات", from: "2003", to: "2004", stage: "أساسي" },
+      { num: 14, name: "سليم حسين علي حرب", from: "2004", to: "2006", stage: "أساسي" },
+      { num: 15, name: "زهير عيسى النوافلة", from: "2006", to: "2006", stage: "أساسي" },
+      { num: 16, name: "محمد أحمد النوافلة", from: "2006", to: "2007", stage: "أساسي" },
+      { num: 17, name: "زهير عيسى النوافلة", from: "2007", to: "2009", stage: "أساسي" },
+      { num: 18, name: "يحيى أرحيم علي الشلقان", from: "2009", to: "2010", stage: "أساسي" },
+      { num: 19, name: "عاكف صالح بني عيسى", from: "2010", to: "2017", stage: "أساسي" },
+      { num: 20, name: "وليد محمود بني يونس", from: "2017", to: "—", stage: "أساسي/ثانوي" }
+    ];
+
+    const stageFilters = document.getElementById("stageFilters");
+    const historySearch = document.getElementById("historySearch");
+    const historyTableBody = document.getElementById("historyTableBody");
+
+    let activeStage = "all";
+
+    function renderHistory() {
+      const q = historySearch.value.trim().toLowerCase();
+      const filtered = honorBoardData.filter((item) => {
+        const matchesStage = activeStage === "all" || item.stage === activeStage;
+        const matchesQuery =
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.from.toLowerCase().includes(q) ||
+          item.to.toLowerCase().includes(q) ||
+          item.stage.toLowerCase().includes(q) ||
+          String(item.num).includes(q);
+        return matchesStage && matchesQuery;
+      });
+
+      if (!filtered.length) {
+        historyTableBody.innerHTML = `
+          <tr>
+            <td colspan="5" style="text-align:center; color:#5c6d7e; font-weight:700; padding:22px;">
+              لا توجد نتائج مطابقة للبحث أو المرحلة المحددة.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      historyTableBody.innerHTML = filtered.map((item) => `
+        <tr>
+          <td><span class="num-pill">${item.num}</span></td>
+          <td class="principal-name">${item.name}</td>
+          <td>${item.from}</td>
+          <td>${item.to}</td>
+          <td><span class="stage-tag">${item.stage}</span></td>
+        </tr>
+      `).join("");
+    }
+
+    stageFilters.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      stageFilters.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeStage = btn.dataset.stage;
+      renderHistory();
+    });
+
+    historySearch.addEventListener("input", renderHistory);
+    renderHistory();
+  </script>
+  <script src="school-notifications.js"></script>
+  <script src="school-loader.js"></script>
+</body>
+</html>

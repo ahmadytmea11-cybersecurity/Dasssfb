@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الشكر والتقدير وأوائل الطلبة | مدرسة دير أبي سعيد الثانوية للبنين</title>
+  <link rel="icon" type="image/jpeg" href="images/Pictures/school-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0F2942;
+      --navy-dark: #091a2b;
+      --navy-light: #193f63;
+      --gold: #D4AF37;
+      --gold-soft: #f5ebd0;
+      --gold-hover: #be9821;
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --text: #182635;
+      --muted: #5c6d7e;
+      --border: #dfe6ee;
+      --shadow: 0 10px 28px rgba(15, 41, 66, 0.08);
+      --radius: 14px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Tajawal', 'Cairo', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      direction: rtl;
+    }
+
+    h1, h2, h3, h4, .brand-title, .btn {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: var(--navy-dark);
+      color: #e6edf5;
+      font-size: 0.9rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+    }
+
+    .topbar-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px 12px;
+      padding: 8px 0;
+    }
+
+    .topbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topbar-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .gold-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .btn-notify {
+      background: var(--gold);
+      color: var(--navy-dark);
+      border: none;
+      padding: 4px 12px;
+      border-radius: 7px;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-weight: 800;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-notify:hover { background: var(--gold-hover); }
+
+    header.site-header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 18px rgba(9, 26, 43, 0.22);
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+      padding: 12px 0;
+      min-width: 0;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #f7f5f0;
+      border: 2px solid var(--gold);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .brand-title { font-size: 1.08rem; font-weight: 800; color: #fff; line-height: 1.25; white-space: nowrap; }
+    .brand-sub { font-size: 0.82rem; color: var(--gold); font-weight: 600; white-space: nowrap; }
+
+    header.site-header nav.main-nav {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 6px;
+      max-width: 100%;
+      overflow: visible;
+      padding-bottom: 2px;
+    }
+
+    header.site-header nav.main-nav a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      line-height: 1.2;
+      color: #e8eef5;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    header.site-header nav.main-nav a:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    header.site-header nav.main-nav a.active {
+      background: var(--gold);
+      color: var(--navy-dark);
+    }
+
+    .nav-more {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .nav-more-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      line-height: 1.2;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-more-btn:hover,
+    .nav-more.open .nav-more-btn {
+      background: rgba(212, 175, 55, 0.18);
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .nav-more-btn.has-active {
+      background: var(--gold);
+      color: var(--navy-dark);
+      border-color: var(--gold);
+    }
+
+    .nav-caret {
+      font-size: 0.78rem;
+      line-height: 1;
+      transition: transform 0.2s ease;
+    }
+
+    .nav-more.open .nav-caret {
+      transform: rotate(180deg);
+    }
+
+    .nav-more-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 220px;
+      background: var(--navy-dark);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      border-top: 3px solid var(--gold);
+      border-radius: 11px;
+      padding: 6px;
+      box-shadow: 0 12px 28px rgba(9, 26, 43, 0.35);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 999;
+    }
+
+    .nav-more.open .nav-more-menu {
+      display: flex;
+    }
+
+    .nav-more-menu a {
+      display: flex !important;
+      align-items: center;
+      justify-content: flex-start !important;
+      width: 100%;
+      padding: 8px 12px !important;
+      border-radius: 8px;
+      font-size: 0.88rem !important;
+      color: #e8eef5 !important;
+      text-align: right;
+    }
+
+    .nav-more-menu a:hover {
+      background: rgba(255, 255, 255, 0.1) !important;
+      color: var(--gold) !important;
+      transform: none !important;
+    }
+
+    .nav-more-menu a.active {
+      background: var(--gold) !important;
+      color: var(--navy-dark) !important;
+    }
+
+    main { padding: 38px 0 58px; }
+
+    .section-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .honor-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .honor-badge {
+      display: inline-block;
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      color: #7c5d09;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-weight: 800;
+      font-size: 0.86rem;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .honor-header h1 {
+      font-size: clamp(1.5rem, 3vw, 2.15rem);
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .honor-header p {
+      max-width: 680px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .honor-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .filter-btn,
+    .print-btn {
+      border: 1.5px solid var(--navy);
+      background: var(--surface);
+      color: var(--navy);
+      padding: 8px 16px;
+      border-radius: 9px;
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .filter-btn.is-active {
+      background: var(--navy);
+      color: var(--gold);
+    }
+
+    .print-btn {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--navy-dark);
+      font-weight: 800;
+    }
+
+    .print-btn:hover { background: var(--gold-hover); }
+
+    .honor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .honor-card {
+      background: linear-gradient(160deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      border-radius: 12px;
+      padding: 22px;
+      border-top: 4px solid var(--gold);
+      box-shadow: var(--shadow);
+    }
+
+    .honor-rank {
+      display: inline-block;
+      color: var(--gold);
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .honor-card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .honor-meta {
+      margin-bottom: 10px;
+      color: var(--gold-soft);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .honor-note {
+      color: #dce6f0;
+      font-size: 0.92rem;
+    }
+
+    footer.site-footer {
+      background: var(--navy-dark);
+      color: #d8e2ec;
+      padding: 34px 0 22px;
+      border-top: 4px solid var(--gold);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .footer-col h4 {
+      color: var(--gold);
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      font-weight: 800;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 6px; font-size: 0.92rem; }
+    .footer-col a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: #a9bacb;
+    }
+
+    @media (max-width: 992px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+      header.site-header nav.main-nav {
+        width: 100%;
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .topbar { font-size: 0.8rem; }
+      .topbar-inner { flex-direction: column; align-items: flex-start; gap: 6px; padding: 7px 0; }
+
+      .header-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 10px 0 14px;
+      }
+
+      .brand { gap: 10px; }
+      .brand-logo { width: 40px; height: 40px; }
+
+      .brand-title {
+        font-size: 0.96rem;
+        white-space: normal;
+        line-height: 1.3;
+      }
+
+      .brand-sub {
+        font-size: 0.76rem;
+        white-space: normal;
+      }
+
+      header.site-header nav.main-nav {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 6px;
+        padding-bottom: 4px;
+      }
+
+      header.site-header nav.main-nav a,
+      .nav-more-btn {
+        padding: 6px 10px;
+        font-size: 0.82rem;
+        border-radius: 8px;
+      }
+
+      .nav-more-menu {
+        right: 0;
+        left: auto;
+      }
+
+      main { padding: 24px 0 40px; }
+      .section-box { padding: 18px; border-radius: 12px; }
+      .honor-grid, .footer-grid { grid-template-columns: 1fr; gap: 14px; }
+    }
+
+    @media print {
+      .topbar,
+      header.site-header,
+      .honor-actions,
+      footer.site-footer {
+        display: none;
+      }
+      body {
+        background: #fff;
+      }
+      .section-box {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-right">
+        <div class="topbar-badge">
+          <span class="gold-dot"></span>
+          <span>مدرسة دير أبي سعيد الثانوية للبنين — البوابة الرسمية</span>
+        </div>
+        <button type="button" class="btn-notify" data-enable-notifications>تفعيل إشعارات Chrome</button>
+      </div>
+      <div>دير أبي سعيد — لواء الكورة • محافظة إربد</div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <img
+          id="schoolLogoImg"
+          src="images/Pictures/school-logo.jpg"
+          alt="شعار مدرسة دير أبي سعيد الثانوية للبنين"
+          class="brand-logo"
+        />
+        <div class="brand-text">
+          <div class="brand-title">مدرسة دير أبي سعيد الثانوية للبنين</div>
+          <div class="brand-sub">التميز الأكاديمي والانضباط التربوي</div>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a href="index.html">الرئيسية</a>
+        <a href="about.html">عن المدرسة</a>
+        <a href="news.html">الأخبار والأنشطة</a>
+        <a href="schedule.html">الجداول والدوام</a>
+        <a href="suggestions.html">اقتراحات وشكاوى</a>
+        <a href="contact.html">تواصل معنا</a>
+
+        <div class="nav-more" id="navMore">
+          <button type="button" class="nav-more-btn has-active" id="navMoreBtn" aria-expanded="false" aria-haspopup="true">
+            <span>المزيد</span>
+            <span class="nav-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="nav-more-menu" id="navMoreMenu" role="menu">
+            <a href="structure.html" role="menuitem">الهيكل التنظيمي</a>
+            <a href="history.html" role="menuitem">التاريخ</a>
+            <a href="honor-roll.html" role="menuitem" class="active" aria-current="page">الشكر والتقدير وأوائل الطلبة</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section-box" aria-label="قسم الشكر والتقدير وأوائل الطلبة">
+      <div class="honor-header">
+        <span class="honor-badge">العام الدراسي 2026 / 2027 • لوحة الشرف</span>
+        <h1>الشكر والتقدير — أوائل الطلبة</h1>
+        <p>تُكرّم إدارة مدرسة دير أبي سعيد الثانوية للبنين طلابها المتفوقين والمتميزين في التحصيل العلمي والأنشطة المدرسية.</p>
+      </div>
+
+      <div class="honor-actions">
+        <button type="button" class="filter-btn is-active" data-year="all">الكل</button>
+        <button type="button" class="filter-btn" data-year="2026-2027">2026 / 2027</button>
+        <button type="button" class="filter-btn" data-year="2025-2026">2025 / 2026</button>
+        <button type="button" class="print-btn" onclick="window.print()">طباعة اللوحة</button>
+      </div>
+
+      <section class="honor-grid" aria-label="قائمة المكرمين">
+        <article class="honor-card" data-year="2026-2027">
+          <div class="honor-rank">المركز الأول</div>
+          <h2>[اسم الطالب]</h2>
+          <p class="honor-meta">الصف العاشر — المعدل: [المعدل]%</p>
+          <p class="honor-note">تميز أكاديمي ومشاركة فاعلة في المبادرات المدرسية.</p>
+        </article>
+
+        <article class="honor-card" data-year="2026-2027">
+          <div class="honor-rank">المركز الثاني</div>
+          <h2>[اسم الطالب]</h2>
+          <p class="honor-meta">الصف التاسع — المعدل: [المعدل]%</p>
+          <p class="honor-note">انضباط مستمر وتفوق في المواد العلمية.</p>
+        </article>
+
+        <article class="honor-card" data-year="2025-2026">
+          <div class="honor-rank">شكر وتقدير</div>
+          <h2>[اسم الطالب أو الفريق]</h2>
+          <p class="honor-meta">النشاط العلمي / الثقافي</p>
+          <p class="honor-note">تمثيل مشرّف للمدرسة على مستوى لواء الكورة.</p>
+        </article>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>مدرسة دير أبي سعيد الثانوية للبنين</h4>
+          <p>نعمل بروح الشراكة التربوية لدعم تفوق طلبتنا وانضباطهم وخدمة مجتمع دير أبي سعيد.</p>
+        </div>
+        <div class="footer-col">
+          <h4>روابط سريعة</h4>
+          <ul>
+            <li><a href="index.html">الرئيسية</a></li>
+            <li><a href="about.html">عن المدرسة</a></li>
+            <li><a href="news.html">الأخبار والأنشطة</a></li>
+            <li><a href="schedule.html">الجداول والدوام</a></li>
+            <li><a href="suggestions.html">اقتراحات وشكاوى</a></li>
+            <li><a href="contact.html">تواصل معنا</a></li>
+            <li><a href="structure.html">الهيكل التنظيمي</a></li>
+            <li><a href="history.html">التاريخ</a></li>
+            <li><a href="honor-roll.html">الشكر والتقدير وأوائل الطلبة</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>الموقع والتواصل</h4>
+          <ul>
+            <li>دير أبي سعيد — لواء الكورة • محافظة إربد</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>جميع الحقوق محفوظة &copy; مدرسة دير أبي سعيد الثانوية للبنين</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const logoImg = document.getElementById("schoolLogoImg");
+      if (!logoImg) return;
+      const folderUrl = new URL("./", window.location.href).href;
+      const candidates = [
+        new URL("images/Pictures/school-logo.jpg", folderUrl).href,
+        new URL("images/Pictures/school-logo.png", folderUrl).href,
+        new URL("images/school-logo.jpg", folderUrl).href,
+        new URL("images/school-logo.png", folderUrl).href,
+        new URL("school-logo.jpg", folderUrl).href,
+        new URL("school-logo.png", folderUrl).href
+      ];
+      let idx = 0;
+      logoImg.addEventListener("error", function () {
+        idx += 1;
+        if (idx < candidates.length) {
+          logoImg.src = candidates[idx];
+        } else {
+          logoImg.style.display = "none";
+        }
+      });
+    })();
+
+    (function () {
+      const navMore = document.getElementById("navMore");
+      const navMoreBtn = document.getElementById("navMoreBtn");
+      const navMoreMenu = document.getElementById("navMoreMenu");
+      if (!navMore || !navMoreBtn || !navMoreMenu) return;
+
+      const currentFile = (window.location.pathname.split("/").pop() || "honor-roll.html").toLowerCase();
+      navMoreMenu.querySelectorAll("a").forEach((link) => {
+        const hrefFile = (link.getAttribute("href") || "").toLowerCase();
+        if (hrefFile === currentFile) {
+          link.classList.add("active");
+          link.setAttribute("aria-current", "page");
+          navMoreBtn.classList.add("has-active");
+        }
+      });
+
+      function setOpen(state) {
+        navMore.classList.toggle("open", state);
+        navMoreBtn.setAttribute("aria-expanded", String(state));
+      }
+
+      navMoreBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setOpen(!navMore.classList.contains("open"));
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!navMore.contains(e.target)) {
+          setOpen(false);
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          setOpen(false);
+        }
+      });
+    })();
+
+    (function () {
+      const buttons = document.querySelectorAll(".honor-actions .filter-btn");
+      const cards = document.querySelectorAll(".honor-grid .honor-card");
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const year = btn.dataset.year;
+          buttons.forEach((b) => b.classList.toggle("is-active", b === btn));
+          cards.forEach((card) => {
+            const match = year === "all" || card.dataset.year === year;
+            card.style.display = match ? "" : "none";
+          });
+        });
+      });
+    })();
+  </script>
+  <script src="school-notifications.js"></script>
+  <script src="school-loader.js"></script>
+</body>
+</html>
